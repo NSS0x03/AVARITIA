@@ -82,11 +82,34 @@ The full source dependency manifest is retained in `requirements.txt`. The analy
 | `labels.csv`, `train.csv`, `val.csv`, `test.csv` | Development dataset manifests |
 | `results/` | Archived experimental tables and figures |
 
-## 5. Data and experimental design
+## 5. Dataset and experimental design
 
-The development manifests contain 690 entries: 482 training, 104 validation and 104 test entries. The archived recognition evaluation covers 150 images. The image-quality table contains 100 observations. These counts refer to separate experimental records and should not be added to infer a unique total sample count.
+### 5.1 Dataset overview
 
-The original source images are not redistributed. The current training implementation uses an internal 90/10 split, whereas the development manifests reflect an approximately 70/15/15 split. The original checkpoint's exact training membership cannot be independently established from the supplied archive.
+The study uses *CAPTCHA Version 2 Images* by Fournierp, a publicly referenced Kaggle benchmark for text-image research. The article accounts for 1,070 images in total. The evaluation reference strings contain five characters.
+
+### 5.2 Dataset distribution
+
+| Subset | Images | Percentage of total |
+| --- | ---: | ---: |
+| Training manifest | 482 | 45.05% |
+| Validation manifest | 104 | 9.72% |
+| Test manifest | 104 | 9.72% |
+| Independent evaluation | 150 | 14.02% |
+| Unused | 230 | 21.50% |
+| **Total** | **1,070** | **100%** |
+
+The development subset contains 690 images. The independent evaluation subset contains 150 distinct images outside that development subset, giving 840 documented research images. Percentages are rounded independently.
+
+### 5.3 Experimental design
+
+The article compares four image conditions (clean, low contrast, noise and combined degradation) and four preprocessing configurations using a fixed model. The 2,400 evaluations represent repeated observations of 150 images, not 2,400 independent samples. The separate image-quality table contains 100 observations and should not be added to the dataset total.
+
+### 5.4 Data availability and limitations
+
+The original images are not redistributed in this repository. The dataset is identified in reference [1] and Section 10 of the accompanying article. Archived manifests and experimental records support offline analysis. The external dataset's current availability and license have not been independently verified.
+
+The current training implementation uses an internal 90/10 split, whereas the archived development manifests reflect an approximately 70/15/15 split. Without the original training logs, the exact partition used to produce the saved checkpoint cannot be established. Independence from the documented development subset does not independently establish independence from the checkpoint's actual training data.
 
 ## 6. Methodology
 
@@ -142,7 +165,16 @@ Save this example as `inspect_results.py` in the repository root and run `python
 
 ## 8. Archived findings
 
-The before/after summary records identical exact-match accuracy (18.67%) and CER (17.33%) across 150 evaluation images. ECE is approximately 0.296 and the Brier score approximately 0.308. These results do not establish an overall improvement from preprocessing. Confidence and entropy should not be interpreted as reliably calibrated error indicators on the basis of these results alone.
+The final article reports the following baseline and full-adaptive results (percentages):
+
+| Image condition | Baseline accuracy | Adaptive accuracy | Baseline CER | Adaptive CER |
+| --- | ---: | ---: | ---: | ---: |
+| Clean | 18.67 | 18.67 | 17.33 | 17.33 |
+| Low contrast | 0.00 | 0.00 | 95.73 | 95.20 |
+| Noise | 0.00 | 12.00 | 21.07 | 20.13 |
+| Combined | 0.00 | 0.00 | 96.00 | 92.67 |
+
+Source: accompanying article, Table 1. The results show condition-dependent effects rather than general recognition effectiveness. Clean-image accuracy remains limited, and low-contrast and combined conditions yield no exact matches. Entropy-based ROC-AUC is below 0.5 where defined; the study does not establish reliable error discrimination or generalization to other datasets.
 
 ## 9. Reproducibility limitations
 
@@ -151,7 +183,8 @@ The before/after summary records identical exact-match accuracy (18.67%) and CER
 - The development manifests and current training implementation use different splitting procedures.
 - Exact original dependency versions and hardware details are not recorded.
 - Archived-result inspection is distinct from independently rerunning the original experiments.
-- The accompanying article was not available for cross-checking against the implementation.
+- The final article was reviewed for dataset counts and reported results; the original experiments have not been independently rerun.
+- The study uses one saved model and one severity per degradation type; statistical significance is not established.
 
 ## 10. Data and code availability
 
@@ -161,4 +194,4 @@ The supplied archive contains research source code, dataset manifests, model wei
 
 ## 11. Citation and license
 
-When referencing this project, cite the accompanying research article and repository revision. No publication identifier or license file was supplied; these should be added when established by the author.
+When referencing this project, cite Anas Lafi, *CRNN-CTC Based CAPTCHA Recognition with Adaptive Image Preprocessing and Uncertainty Analysis*, and the repository revision. The dataset reference is Fournierp, *CAPTCHA Version 2 Images*, Kaggle. No publication identifier or license file was supplied; these should be added when established by the author.
