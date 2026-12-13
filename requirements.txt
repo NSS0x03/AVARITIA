@@ -1,0 +1,11 @@
+numpy
+opencv-python
+pandas
+matplotlib
+scipy
+scikit-learn
+tqdm
+Pillow
+torch
+torchvision
+gradio>=6,<7
